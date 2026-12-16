@@ -52,7 +52,7 @@ _detect_distro() {
         release=`lsb_release -rs |tr -d .`
         distro="rhel$release"
       elif lsb_release -is |grep -q CentOS; then
-        release=`lsb_release -rs |cut -c 1 |sed -e s/7/70/ -e s/6/62/ -e s/8/80/`
+        release=`lsb_release -rs |cut -c 1 |sed -e s/7/70/ -e s/6/62/ -e s/8/80/ -e s/9/90/`
         distro="rhel$release"
       else
         echo 'Unknown RHEL flavor' 1>&2
@@ -61,7 +61,7 @@ _detect_distro() {
     else
       echo lsb_release missing, using /etc/redhat-release 1>&2
       release=`grep -o 'release [0-9]' /etc/redhat-release |awk '{print $2}'`
-      release=`echo $release |sed -e s/7/70/ -e s/6/62/ -e s/8/80/`
+      release=`echo $release |sed -e s/7/70/ -e s/6/62/ -e s/8/80/ -e s/9/90/`
       distro=rhel$release
     fi
   elif test -f /etc/os-release; then
